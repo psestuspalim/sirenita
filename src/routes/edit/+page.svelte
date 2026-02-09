@@ -1,7 +1,6 @@
 <script lang="ts">
   import Actions from '$/components/Actions.svelte';
   import Card from '$/components/Card/Card.svelte';
-  import DiagramDocButton from '$/components/DiagramDocumentationButton.svelte';
   import Editor from '$/components/Editor.svelte';
   import History from '$/components/History/History.svelte';
   import McWrapper from '$/components/McWrapper.svelte';
@@ -19,19 +18,47 @@
   import View from '$/components/View.svelte';
   import type { EditorMode, Tab } from '$/types';
   import { PanZoomState } from '$/util/panZoom';
-  import { stateStore, updateCodeStore, urlsStore } from '$/util/state';
+  import { stateStore, updateCode, updateConfig, updateCodeStore, urlsStore } from '$/util/state';
   import { logEvent } from '$/util/stats';
   import { initHandler } from '$/util/util';
   import { onMount } from 'svelte';
   import CodeIcon from '~icons/custom/code';
   import HistoryIcon from '~icons/material-symbols/history';
   import GearIcon from '~icons/material-symbols/settings-outline-rounded';
+  import TrashIcon from '~icons/material-symbols/delete-outline-rounded';
+  import PasteIcon from '~icons/material-symbols/content-paste-rounded';
+  import AccountTreeIcon from '~icons/material-symbols/account-tree';
 
   const panZoomState = new PanZoomState();
 
   const tabSelectHandler = (tab: Tab) => {
-    const editorMode: EditorMode = tab.id === 'code' ? 'code' : 'config';
+    const editorMode = tab.id as EditorMode;
     updateCodeStore({ editorMode });
+  };
+
+  const onClearCode = () => {
+    if ($stateStore.editorMode === 'code') {
+      updateCode('');
+    } else if ($stateStore.editorMode === 'config') {
+      updateConfig('');
+    } else {
+      updateCode('');
+    }
+  };
+
+  const onPasteCode = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        if ($stateStore.editorMode === 'code') {
+          updateCode(text);
+        } else {
+          updateConfig(text);
+        }
+      }
+    } catch (err) {
+      console.error('Failed to read clipboard:', err);
+    }
   };
 
   const editorTabs: Tab[] = [
@@ -44,6 +71,11 @@
       icon: GearIcon,
       id: 'config',
       title: 'Config'
+    },
+    {
+      icon: AccountTreeIcon,
+      id: 'visual',
+      title: 'Visual'
     }
   ];
 
@@ -117,7 +149,12 @@
               activeTabID={$stateStore.editorMode}
               isClosable={false}>
               {#snippet actions()}
-                <DiagramDocButton />
+                <Button variant="outline" size="sm" onclick={onPasteCode} title="Paste Code">
+                  <PasteIcon />
+                </Button>
+                <Button variant="destructive" size="sm" onclick={onClearCode} title="Clear Code">
+                  <TrashIcon />
+                </Button>
               {/snippet}
               <Editor {isMobile} />
             </Card>
