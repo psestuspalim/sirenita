@@ -4,6 +4,7 @@
   import { Button } from '$/components/ui/button';
   import { Separator } from '$/components/ui/separator';
   import { TID } from '$/constants';
+  import { logEvent } from '$/util/stats';
   import { version } from 'mermaid/package.json';
   import { mode, setMode } from 'mode-watcher';
   import ThemeIcon from './ThemeIcon.svelte';
@@ -11,7 +12,11 @@
 
 <FloatingToolbar>
   <span class="text-sm font-semibold opacity-60">v{version}</span>
-  <Button variant="ghost" size="icon" title="Privacy & Security">
+  <Button
+    variant="ghost"
+    size="icon"
+    title="Privacy & Security"
+    onclick={() => logEvent('privacyClick')}>
     <Privacy />
   </Button>
 
@@ -22,7 +27,10 @@
     data-testid={TID.themeToggleButton}
     title="Switch to {$mode === 'dark' ? 'light' : 'dark'} theme"
     class="[&_svg]:size-5"
-    onclick={() => setMode($mode === 'dark' ? 'light' : 'dark')}>
+    onclick={() => {
+      setMode($mode === 'dark' ? 'light' : 'dark');
+      logEvent('themeChange', { mode: $mode === 'dark' ? 'light' : 'dark' });
+    }}>
     <ThemeIcon />
   </Button>
 </FloatingToolbar>

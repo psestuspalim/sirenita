@@ -43,14 +43,17 @@
   };
 
   const handleStateChange = async (state: ValidatedState) => {
+    console.log('handleStateChange', state);
     const startTime = Date.now();
     if (state.error !== undefined) {
+      console.error('State has error:', state.error);
       error = true;
       return;
     }
     error = false;
     let diagramType: string | undefined;
     try {
+      console.log('Container exists?', !!container);
       if (container) {
         manualUpdate = true;
         // Do not render if there is no change in Code/Config/PanZoom
@@ -60,10 +63,12 @@
           rough === state.rough &&
           panZoom === state.panZoom
         ) {
+          console.log('No change in state, skipping render');
           return;
         }
 
         if (!shouldRefreshView()) {
+          console.log('shouldRefreshView returned false');
           return;
         }
 
@@ -79,11 +84,14 @@
         const scroll = view?.parentElement?.scrollTop;
         delete container.dataset.processed;
         const viewID = uniqueID('graph-');
+        console.log('Rendering diagram...', code);
         const {
           svg,
           bindFunctions,
           diagramType: detectedDiagramType
         } = await renderDiagram(JSON.parse(state.mermaid) as MermaidConfig, code, viewID);
+        console.log('Rendered SVG length:', svg.length);
+        console.log('SVG content start:', svg.substring(0, 200));
         diagramType = detectedDiagramType;
         if (svg.length > 0) {
           // eslint-disable-next-line svelte/no-dom-manipulating

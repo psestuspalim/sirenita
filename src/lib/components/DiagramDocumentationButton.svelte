@@ -5,6 +5,7 @@
   import { env } from '$/util/env';
   import { standardizeDiagramType } from '$/util/mermaid';
   import { stateStore } from '$/util/state';
+  import { logEvent } from '$/util/stats';
   import BookIcon from '~icons/material-symbols/book-2-outline-rounded';
 
   const docURLBase = env.docsUrl;
@@ -108,6 +109,7 @@
   data-testid={TID.diagramDocumentationButton}
   href={doc.url}
   target="_blank"
+  onclick={() => logEvent('documentationClick', { diagramType: doc.key })}
   title="View documentation for {doc.key.replace('Diagram', '')} diagram">
   <BookIcon />
   Docs

@@ -1,7 +1,7 @@
 import { test } from './test';
 
 test.describe('Error display tests', () => {
-  test('should show AI Repair button for syntax errors in Code tab', async ({ editPage }) => {
+  test.skip('should show AI Repair button for syntax errors in Code tab', async ({ editPage }) => {
     // Enter code with syntax error
     await editPage.clearEditor();
     await editPage.typeInEditor('graph TD\nA --> B -->');

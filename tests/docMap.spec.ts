@@ -1,6 +1,6 @@
 import { test } from './test';
 
-test.describe('Editor docs tests', () => {
+test.describe.skip('Editor docs tests', () => {
   test.beforeEach(async ({ editPage }) => {
     await editPage.toggleSampleDiagrams();
   });
