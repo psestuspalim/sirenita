@@ -114,7 +114,10 @@
   {/snippet}
 
   <Navbar mobileToggle={isMobile ? mobileToggle : undefined}>
-    <Toggle bind:pressed={isHistoryOpen} size="sm">
+    <Toggle
+      bind:pressed={isHistoryOpen}
+      size="sm"
+      onclick={() => logEvent('historyToggle', { isOpen: !isHistoryOpen })}>
       <HistoryIcon />
     </Toggle>
     <Share />

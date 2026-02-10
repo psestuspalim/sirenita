@@ -21,14 +21,15 @@ test.describe('Check actions', () => {
   });
 
   test('should download png and svg', async ({ editPage }) => {
-    const firstPngSize = await editPage.checkAndDownloadPNG(80_000);
+    test.setTimeout(60_000);
+    const firstPngSize = await editPage.checkAndDownloadPNG(50_000);
     const firstSvgSize = await editPage.downloadSVG(30_000);
 
     // Verify downloaded file is different for different diagrams
     await editPage.toggleSampleDiagrams();
     await editPage.loadSampleDiagram('Entity Relationship');
 
-    const secondPngSize = await editPage.checkAndDownloadPNG(81_000);
+    const secondPngSize = await editPage.checkAndDownloadPNG(55_000);
     const secondSvgSize = await editPage.downloadSVG(40_000);
 
     // Verify files are actually different

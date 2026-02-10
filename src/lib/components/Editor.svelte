@@ -29,7 +29,7 @@
 
   const showErrorDebounced = debounce(() => {
     showError = true;
-  }, 5000);
+  }, 100);
 
   $effect(() => {
     if ($stateStore.error) {
