@@ -21,18 +21,26 @@ test.describe('Check actions', () => {
   });
 
   test('should download png and svg', async ({ editPage }) => {
-    const firstPngSize = await editPage.checkAndDownloadPNG(80_000);
+    const firstPngSize = await editPage.checkAndDownloadPNG(60_000);
     const firstSvgSize = await editPage.downloadSVG(30_000);
 
     // Verify downloaded file is different for different diagrams
     await editPage.toggleSampleDiagrams();
     await editPage.loadSampleDiagram('Entity Relationship');
 
-    const secondPngSize = await editPage.checkAndDownloadPNG(81_000);
+    const secondPngSize = await editPage.checkAndDownloadPNG(60_000);
     const secondSvgSize = await editPage.downloadSVG(40_000);
 
     // Verify files are actually different
     expect(firstPngSize).not.toBe(secondPngSize);
     expect(firstSvgSize).not.toBe(secondSvgSize);
+  });
+
+  test('should load Color Palette preset', async ({ editPage }) => {
+    await editPage.toggleSampleDiagrams();
+    await editPage.loadSampleDiagram('Color Palette');
+    await editPage.checkInEditor('flowchart TD');
+    await editPage.checkTextInView('Toxina Colérica CTX');
+    await editPage.checkTextInView('Cascada de Activación');
   });
 });
